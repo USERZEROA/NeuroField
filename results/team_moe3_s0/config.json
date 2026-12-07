@@ -1,0 +1,20 @@
+{
+  "variant": "moe3",
+  "seed": 0,
+  "epochs": 200,
+  "batch": 256,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "balance": 0.1,
+  "subset": 0,
+  "eval_every": 20,
+  "tag": "team",
+  "k": 3,
+  "train_size": 45000,
+  "params": 4111464,
+  "expert_macs": 42922496,
+  "centre_macs": 10728448,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15"
+}

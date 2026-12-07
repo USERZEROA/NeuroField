@@ -1,0 +1,11 @@
+{
+  "val": {
+    "acc": 0.0608
+  },
+  "test": {
+    "acc": 0.0615
+  },
+  "seconds_total": 3.4,
+  "seconds_per_epoch": 0.05,
+  "peak_memory_mib": 949
+}

@@ -1,0 +1,20 @@
+{
+  "variant": "moe2s",
+  "seed": 0,
+  "epochs": 2,
+  "batch": 256,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "balance": 0.1,
+  "subset": 2000,
+  "eval_every": 2,
+  "tag": "smoke",
+  "k": 2,
+  "train_size": 2000,
+  "params": 4111464,
+  "expert_macs": 42922496,
+  "centre_macs": 10728448,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15"
+}

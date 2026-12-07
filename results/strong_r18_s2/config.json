@@ -1,0 +1,21 @@
+{
+  "seed": 2,
+  "epochs": 100,
+  "batch": 256,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "width": 64,
+  "subset": 0,
+  "eval_every": 10,
+  "tag": "strong_r18",
+  "save_every": 10,
+  "arch": "resnet18-cifar",
+  "members": 8,
+  "train_size": 45000,
+  "val_size": 5000,
+  "params_per_member": 11220132,
+  "macs_per_member": 555468800,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15"
+}

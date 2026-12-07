@@ -1,0 +1,30 @@
+{
+  "variant": "plain",
+  "seed": 1,
+  "epochs": 40,
+  "warmup": 3,
+  "batch": 256,
+  "lr": 0.001,
+  "wd": 0.05,
+  "smooth": 0.1,
+  "balance": 0.1,
+  "subset": 0,
+  "eval_every": 10,
+  "tag": "vit",
+  "model": {
+    "m": 1,
+    "d": 192,
+    "depth": 4,
+    "heads": 3,
+    "hidden": 384,
+    "moe": false,
+    "patch": 4
+  },
+  "train_size": 45000,
+  "params": 1229476,
+  "macs_per_member": 82397952,
+  "macs_total": 82397952,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15"
+}

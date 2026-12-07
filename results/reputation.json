@@ -1,0 +1,808 @@
+{
+ "无故障": {
+  "k8_none_mean": {
+   "acc": 0.6768,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6693,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6768,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6693,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6768,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.6455,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.6396,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6455,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6396,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6455,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F1 输入置零，1 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6743250000000001,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6673125,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.674775,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6674375,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6747875,
+   "asked": 7.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.6289375,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.6243375,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6449,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6367125,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6451375,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F1 输入置零，2 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6691625,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.66015,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6708000000000001,
+   "asked": 6.01,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6622875,
+   "asked": 6.01,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6708000000000001,
+   "asked": 6.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.610325,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.588975,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.64425,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6360875,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6453125,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F1 输入置零，3 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6503,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.62755,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6648625,
+   "asked": 5.0253125,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6561,
+   "asked": 5.0253125,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.665,
+   "asked": 5.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.5640875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.5200625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.613725,
+   "asked": 3.0,
+   "caught_faulty": 2.25,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.583325,
+   "asked": 3.0,
+   "caught_faulty": 2.25,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.642925,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F2 输入噪声，1 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.663875,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.66615,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.674875,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.667175,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6749125,
+   "asked": 7.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.5921875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.6020125000000001,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6442375,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6360250000000001,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.645175,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F2 输入噪声，2 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6439125,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6590875,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6707000000000001,
+   "asked": 6.01,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6627,
+   "asked": 6.01,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6707875,
+   "asked": 6.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.5238625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.5409875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6423875,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.634775,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6447875000000001,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F2 输入噪声，3 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.59565,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.635575,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6642375,
+   "asked": 5.0178125,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.654675,
+   "asked": 5.0178125,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6647,
+   "asked": 5.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.429875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.450225,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6350875,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.628325,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.643675,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F3 输出饱和，1 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6456999999999999,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6658375,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6752,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.667475,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6753375,
+   "asked": 7.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.545825,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.5786875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.64295,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.63595,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6445125,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F3 输出饱和，2 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.627125,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.65905,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6716625,
+   "asked": 6.0103124999999995,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6634125,
+   "asked": 6.0103124999999995,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6718999999999999,
+   "asked": 6.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.43977499999999997,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.4901875,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6400625,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.633275,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6447875000000001,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F3 输出饱和，3 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.5987625,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6476625,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.66655,
+   "asked": 5.0175,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.658125,
+   "asked": 5.0175,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6669375,
+   "asked": 5.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.3352125,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.387475,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6350750000000001,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6294124999999999,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6456625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F4 权重扰动，1 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.6437999999999999,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6642750000000001,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6743750000000001,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.6661125,
+   "asked": 7.005,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.67455,
+   "asked": 7.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.5432625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.5769124999999999,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6416999999999999,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.6344125,
+   "asked": 3.0,
+   "caught_faulty": 1.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6432625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F4 权重扰动，2 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.625125,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.658775,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.6703625,
+   "asked": 6.0103124999999995,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.662725,
+   "asked": 6.0103124999999995,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6705125000000001,
+   "asked": 6.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.433475,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.4845125,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6391375,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.63225,
+   "asked": 3.0,
+   "caught_faulty": 2.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.64375,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ },
+ "F4 权重扰动，3 个节点一直坏着": {
+  "k8_none_mean": {
+   "acc": 0.588325,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_none_vote": {
+   "acc": 0.6426125,
+   "asked": 8.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_mean": {
+   "acc": 0.666175,
+   "asked": 5.0171874999999995,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_table_vote": {
+   "acc": 0.65805,
+   "asked": 5.0171874999999995,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k8_oracle_mean": {
+   "acc": 0.6666375,
+   "asked": 5.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_mean": {
+   "acc": 0.32315,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_none_vote": {
+   "acc": 0.3755125,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_mean": {
+   "acc": 0.6340375,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_table_vote": {
+   "acc": 0.629,
+   "asked": 3.0,
+   "caught_faulty": 3.0,
+   "caught_honest": 0.0
+  },
+  "k3_oracle_mean": {
+   "acc": 0.6459625,
+   "asked": 3.0,
+   "caught_faulty": 0.0,
+   "caught_honest": 0.0
+  }
+ }
+}

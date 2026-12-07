@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>过程</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#ffffff;--ink:#1d2127;--muted:#667085;--line:#e3e5e8;--blue:#2459d6;--blue-soft:#dbe6ff;--orange:#b9410d;--orange-soft:#ffe4d6;--green:#05704f;--green-soft:#d5f3e6;--gray:#7a828e;--cell0:#eef2fb;--cell1:#1f4fc4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--ink:#e7e9ec;--muted:#9aa3af;--line:#2a2f3a;--blue:#7fb0ff;--blue-soft:#1d2c4d;--orange:#f6a172;--orange-soft:#4a2a1a;--green:#3fd6a2;--green-soft:#123a2e;--gray:#8b93a0;--cell0:#1b2030;--cell1:#8fb8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.grp{display:flex;align-items:center;gap:6px}
+.grp>span{color:var(--muted);font-size:12px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:5px 10px;font:inherit;cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{color:#0f1115}}
+.seg button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+input[type=range]{width:90px;accent-color:var(--blue)}
+output{font-variant-numeric:tabular-nums;min-width:2.4em;display:inline-block}
+main{display:grid;grid-template-columns:minmax(440px,560px) minmax(420px,1fr);gap:12px;padding:12px;align-items:start}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+#stageWrap{position:relative;width:100%;aspect-ratio:1/1}
+#stage{position:absolute;inset:0;width:100%;height:100%}
+#pic{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1/1;transform:translate(-50%,-50%);image-rendering:pixelated;border-radius:6px;border:1px solid var(--line)}
+.node{cursor:pointer}
+.node circle.body{fill:var(--panel);stroke:var(--gray);stroke-width:2}
+.node.awake circle.body{fill:var(--blue-soft);stroke:var(--blue);stroke-width:3}
+.node.win circle.body{fill:var(--green-soft);stroke:var(--green);stroke-width:4}
+.node.distrust circle.body{stroke-dasharray:5 4;opacity:.75}
+.node circle.ring{fill:none;stroke:none}
+.node.entry circle.ring{stroke:var(--ink);stroke-width:2}
+.node text{fill:var(--ink);font-size:13px;text-anchor:middle;pointer-events:none}
+.node text.small{font-size:11px;fill:var(--muted)}
+.badge circle{fill:var(--orange)}
+.badge text{fill:#fff;font-size:12px;font-weight:700}
+.link{stroke:var(--blue);stroke-width:2.5;fill:none;marker-end:url(#arr)}
+.ans rect.bg{fill:var(--panel);stroke:var(--line)}
+.ans.win rect.bg{stroke:var(--green);stroke-width:2}
+.ans text{font-size:13px;fill:var(--ink)}
+.ans rect.cf{fill:var(--blue)}
+.ans rect.cfbg{fill:var(--line)}
+#verdict{position:absolute;left:50%;top:67%;transform:translateX(-50%);font-size:15px;font-weight:600;white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+#verdict.ok{color:var(--green);border-color:var(--green)}
+#verdict.bad{color:var(--orange);border-color:var(--orange)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--muted)}
+canvas.chart{width:100%;display:block}
+.cap{font-size:12px;color:var(--muted);margin:8px 2px 4px}
+#rep{display:grid;gap:2px;margin-top:4px}
+#rep div{aspect-ratio:1/1;border-radius:3px;font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+#rep .h{background:transparent}
+#rep .low{outline:2px dashed var(--orange);outline-offset:-2px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px;display:none;z-index:5;white-space:pre}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="grp"><span>成员</span><div class="seg" data-k="bank"><button data-v="weak">弱 57%</button><button data-v="strong">强 76%</button></div></div>
+  <div class="grp"><span>结构</span><div class="seg" data-k="centre"><button data-v="1">有中心</button><button data-v="0">无中心</button></div></div>
+  <div class="grp"><span>何时停</span><div class="seg" data-k="stop"><button data-v="agree">两个相同</button><button data-v="conf">把握够了</button><button data-v="fixed">固定个数</button></div>
+    <input type="range" id="tau" min="30" max="95" value="60" aria-label="把握阈值"><output id="tauO"></output>
+    <input type="range" id="kk" min="1" max="8" value="5" aria-label="最多或固定节点数"><output id="kkO"></output></div>
+  <div class="grp"><span>表决</span><div class="seg" data-k="decide"><button data-v="vote">投票</button><button data-v="mean">平均</button><button data-v="cap">封顶平均</button></div></div>
+  <div class="grp"><span>信誉表</span><div class="seg" data-k="table"><button data-v="0">关</button><button data-v="med">比中位数</button><button data-v="best">比最好的</button></div></div>
+  <div class="grp"><span>能叫的邻居</span><div class="seg" data-k="nb"><button data-v="7">7</button><button data-v="4">4</button><button data-v="2">2</button></div></div>
+  <div class="grp"><span>故障</span><div class="seg" data-k="fault"><button data-v="sat">自信乱答</button><button data-v="perm">把握正常但答错</button><button data-v="zero">输入置零</button><button data-v="noise">输入噪声</button><button data-v="satc">串通</button></div></div>
+  <div class="grp"><span>速度</span><div class="seg" data-k="speed"><button data-v="0">暂停</button><button data-v="1">慢</button><button data-v="4">快</button><button data-v="60">飞快</button></div><div class="seg"><button id="step">单步</button><button id="reset">清零</button></div></div>
+</div>
+<main>
+  <div class="card">
+    <div id="stageWrap">
+      <svg id="stage" viewBox="0 0 560 560" role="img" aria-label="节点处理一张图的过程">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"/></marker></defs>
+        <g id="links"></g><g id="nodes"></g><g id="answers"></g>
+      </svg>
+      <canvas id="pic" width="32" height="32"></canvas>
+      <div id="verdict"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="tiles">
+      <div class="tile"><b id="tCur">–</b><span>当前设置 · 最近 300 张</span></div>
+      <div class="tile"><b id="tNone">–</b><span>不用信誉表</span></div>
+      <div class="tile"><b id="tOra">–</b><span>事先知道谁坏</span></div>
+      <div class="tile"><b id="tCost">–</b><span>平均用几个节点</span></div>
+    </div>
+    <div class="cap">正确率（最近 300 张）</div>
+    <canvas class="chart" id="cAcc" height="230"></canvas>
+    <div class="cap">每张图用的节点数（最近 300 张）</div>
+    <canvas class="chart" id="cCost" height="110"></canvas>
+    <div class="cap" id="repCap">信誉</div>
+    <div id="rep"></div>
+  </div>
+</main>
+<div id="tip"></div>
+<img id="sprite" src="sprite.jpg" alt="" hidden>
+<script src="data.js"></script>
+<script>
+(function () {
+  var P = window.PROC, N = P.n, D = 8, C = 100, ETA = 0.03, THETA = 0.5, WIN = 300;
+  function dec(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  var B = {};
+  Object.keys(P.banks).forEach(function (k) { var o = P.banks[k]; B[k] = { topc: dec(o.topc), topp: dec(o.topp), zc: dec(o.zc), zp: dec(o.zp), nc: dec(o.nc), np: dec(o.np) }; });
+  var cfg = { bank: 'weak', centre: '0', stop: 'agree', decide: 'vote', table: 'med', nb: '7', fault: 'sat', speed: '1', tau: 0.6, kk: 5 };
+  var bad = [false, true, false, false, true, false, true, false];
+  var $ = function (id) { return document.getElementById(id); };
+  var seed = 12345;
+  function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var perms = []; (function () { for (var d = 0; d < D; d++) { var p; do { p = []; for (var c = 0; c < C; c++) p.push(c); for (var i = C - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; } } while (p.some(function (v, i) { return v === i; })); perms.push(p); } })();
+
+  // ---------- state of the three systems that run side by side ----------
+  function newRep() { var g = [], m = []; for (var i = 0; i < D; i++) { g.push(1); var r = []; for (var j = 0; j < D; j++) r.push(1); m.push(r); } return { g: g, m: m }; }
+  function newLog() { return { cur: [], none: [], ora: [], cost: [], marks: [], win: { cur: [], none: [], ora: [], cost: [] }, sum: { cur: 0, none: 0, ora: 0, cost: 0 } }; }
+  var S = { cur: newRep(), log: newLog(), t: 0, pos: 0, order: [] };
+  function push(key, v) { var L = S.log, a = L[key]; a.push(v); L.sum[key] += v; if (a.length > WIN) L.sum[key] -= a[a.length - 1 - WIN]; L.win[key].push(L.sum[key] / Math.min(a.length, WIN)); }
+  function shuffle() { S.order = []; for (var i = 0; i < N; i++) S.order.push(i); for (i = N - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = S.order[i]; S.order[i] = S.order[j]; S.order[j] = t; } S.pos = 0; }
+  shuffle();
+
+  // ---------- one node's output on one image ----------
+  function outputs(i) {
+    var b = B[cfg.bank], o = [], collude = 1 + Math.floor(rnd() * (C - 1));
+    var y = P.labels[i]; if (collude === y) collude = (collude + 1) % C;
+    for (var d = 0; d < D; d++) {
+      var q = (i * D + d) * 3, c = [b.topc[q], b.topc[q + 1], b.topc[q + 2]], p = [b.topp[q] / 255, b.topp[q + 1] / 255, b.topp[q + 2] / 255];
+      if (bad[d]) {
+        if (cfg.fault === 'sat') { c = [Math.floor(rnd() * C)]; p = [0.99]; }
+        else if (cfg.fault === 'satc') { c = [collude]; p = [0.99]; }
+        else if (cfg.fault === 'perm') { c = c.map(function (v) { return perms[d][v]; }); }
+        else if (cfg.fault === 'zero') { c = [b.zc[i * D + d]]; p = [b.zp[i * D + d] / 255]; }
+        else { c = [b.nc[i * D + d]]; p = [b.np[i * D + d] / 255]; }
+      }
+      o.push({ c: c, p: p });
+    }
+    return o;
+  }
+  function ringDist(a, b) { var x = Math.abs(RING.indexOf(a) - RING.indexOf(b)); return Math.min(x, D - x); }
+  var RING = [0, 1, 2, 4, 7, 6, 5, 3];          // clockwise order of the 8 positions
+
+  // ---------- one image through one system ----------
+  function runImage(o, y, mode, rep) {            // mode: 'cur' | 'none' | 'ora'
+    var useTable = mode === 'cur' && cfg.table !== '0', centre = cfg.centre === '1', nb = +cfg.nb;
+    var entry = centre ? -1 : Math.floor(rnd() * D);
+    var row = rep ? (centre ? rep.g : rep.m[entry]) : null, cand = [], trusted = [];
+    for (var d = 0; d < D; d++) { if (d === entry) continue; if (!centre && nb < 7 && ringDist(entry, d) > nb / 2) continue; cand.push(d); }
+    if (mode === 'ora') trusted = cand.filter(function (d) { return !bad[d]; });
+    else if (useTable) {
+      var vals = cand.map(function (d) { return row[d]; }).sort(function (a, b) { return a - b; });
+      var ref = cfg.table === 'best' ? vals[vals.length - 1] : vals[Math.floor((vals.length - 1) / 2)];
+      trusted = cand.filter(function (d) { return row[d] >= THETA * ref; });
+    } else trusted = cand.slice();
+    var pool = trusted.slice(); for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    var seq = centre ? [] : [entry], kmax = cfg.kk, votes, sum, top, steps = [];
+    function tally() {
+      votes = {}; sum = {}; top = 0;
+      seq.forEach(function (d) {
+        votes[o[d].c[0]] = (votes[o[d].c[0]] || 0) + 1;
+        for (var k = 0; k < o[d].c.length; k++) { var pp = o[d].p[k]; if (cfg.decide === 'cap') pp = Math.min(pp, 0.3); sum[o[d].c[k]] = (sum[o[d].c[k]] || 0) + pp; }
+      });
+      for (var c in votes) if (votes[c] > top) top = votes[c];
+    }
+    function done() {
+      if (seq.length >= kmax || (seq.length > 0 && pool.length === 0)) return true;
+      if (seq.length === 0) return false;
+      if (cfg.stop === 'fixed') return false;
+      if (cfg.stop === 'agree') return top >= 2;
+      var best = 0; for (var c in sum) if (sum[c] > best) best = sum[c];
+      return seq.length >= 2 && best / seq.length >= cfg.tau;
+    }
+    tally(); steps.push(seq.slice());
+    while (!done()) { seq.push(pool.shift()); tally(); steps.push(seq.slice()); }
+    var pred = -1, bestS = -1, c;
+    if (cfg.decide === 'vote') { for (c in votes) { var s = votes[c] + 0.999 * sum[c] / seq.length; if (s > bestS) { bestS = s; pred = +c; } } }
+    else { for (c in sum) if (sum[c] > bestS) { bestS = sum[c]; pred = +c; } }
+    if (useTable && top >= 2) {
+      var plur = -1, pv = -1; for (c in votes) if (votes[c] > pv) { pv = votes[c]; plur = +c; }
+      seq.forEach(function (j) {
+        var a = o[j].c[0] === plur ? 1 : 0;
+        if (centre) rep.g[j] = (1 - ETA) * rep.g[j] + ETA * a;
+        else seq.forEach(function (i2) { if (i2 !== j) rep.m[i2][j] = (1 - ETA) * rep.m[i2][j] + ETA * a; });
+      });
+    }
+    return { entry: entry, seq: seq, steps: steps, pred: pred, ok: pred === y, trusted: trusted, cand: cand, votes: votes };
+  }
+  function advance() {
+    if (S.pos >= N) shuffle();
+    var i = S.order[S.pos++], y = P.labels[i], o = outputs(i);
+    var r = runImage(o, y, 'cur', S.cur), rn = runImage(o, y, 'none', null), ro = runImage(o, y, 'ora', null);
+    push('cur', r.ok ? 1 : 0); push('none', rn.ok ? 1 : 0); push('ora', ro.ok ? 1 : 0); push('cost', r.seq.length); S.t++;
+    return { i: i, y: y, o: o, r: r };
+  }
+
+  // ---------- stage ----------
+  var POS = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(function (p) { var n = Math.hypot(p[0], p[1]); return [280 + 205 * p[0] / n, 280 + 205 * p[1] / n]; });
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  var nodeEls = [];
+  (function () {
+    var g = $('nodes');
+    for (var d = 0; d < D; d++) {
+      var n = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': '节点 ' + (d + 1) + '，点按切换好坏', transform: 'translate(' + POS[d][0] + ',' + POS[d][1] + ')' }, g);
+      el('circle', { class: 'ring', r: 37 }, n); el('circle', { class: 'body', r: 30 }, n);
+      el('text', { y: 5 }, n, String(d + 1));
+      var bd = el('g', { class: 'badge', transform: 'translate(24,-24)' }, n); el('circle', { r: 11 }, bd); el('text', { y: 4, 'text-anchor': 'middle' }, bd, '坏');
+      (function (d) { function tog() { bad[d] = !bad[d]; mark(); paintStatic(); } n.addEventListener('click', tog); n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } }); })(d);
+      nodeEls.push(n);
+    }
+  })();
+  function paintStatic() { for (var d = 0; d < D; d++) nodeEls[d].querySelector('.badge').style.display = bad[d] ? '' : 'none'; }
+  var pic = $('pic'), pctx = pic.getContext('2d');
+  function drawPic(i, awake) {
+    var sp = $('sprite'); if (!sp.complete) return;
+    pctx.clearRect(0, 0, 32, 32); pctx.drawImage(sp, (i % P.cols) * 32, Math.floor(i / P.cols) * 32, 32, 32, 0, 0, 32, 32);
+    if (cfg.bank === 'weak' && awake) { pctx.strokeStyle = 'rgba(36,89,214,.9)'; pctx.lineWidth = 1; awake.forEach(function (d) { var v = P.views[d]; pctx.strokeRect(v[1] + .5, v[0] + .5, P.viewSize - 1, P.viewSize - 1); }); }
+  }
+  function showFrame(f, upto, final) {
+    var r = f.r, seq = r.steps[Math.min(upto, r.steps.length - 1)], centre = cfg.centre === '1';
+    var counts = {}; seq.forEach(function (d) { counts[f.o[d].c[0]] = (counts[f.o[d].c[0]] || 0) + 1; });
+    for (var d = 0; d < D; d++) {
+      var aw = seq.indexOf(d) >= 0, win = aw && final && f.o[d].c[0] === r.pred;
+      var dis = d !== r.entry && r.cand.indexOf(d) >= 0 && r.trusted.indexOf(d) < 0;
+      nodeEls[d].setAttribute('class', 'node' + (aw ? ' awake' : '') + (win ? ' win' : '') + (dis ? ' distrust' : '') + (d === r.entry ? ' entry' : ''));
+      nodeEls[d].style.opacity = (!centre && r.cand.indexOf(d) < 0 && d !== r.entry) ? .35 : 1;
+    }
+    var L = $('links'); L.textContent = '';
+    seq.forEach(function (d, k) {
+      var from = centre ? [280, 280] : (k === 0 ? null : POS[r.entry]); if (!from) return;
+      var to = POS[d], dx = to[0] - from[0], dy = to[1] - from[1], n = Math.hypot(dx, dy), s = centre ? 78 : 40, e = 40;
+      el('path', { class: 'link', d: 'M' + (from[0] + dx / n * s) + ',' + (from[1] + dy / n * s) + ' L' + (to[0] - dx / n * e) + ',' + (to[1] - dy / n * e) }, L);
+    });
+    var A = $('answers'); A.textContent = '';
+    seq.forEach(function (d) {
+      var x = POS[d][0], y = POS[d][1], below = y > 280 || (Math.abs(y - 280) < 5), yy = below ? y + 44 : y - 78, name = P.classes[f.o[d].c[0]], pr = f.o[d].p[0];
+      var w = Math.max(76, name.length * 14 + 72), xx = Math.max(4, Math.min(556 - w, x - w / 2));
+      var g = el('g', { class: 'ans' + (final && f.o[d].c[0] === r.pred ? ' win' : ''), transform: 'translate(' + xx + ',' + yy + ')' }, A);
+      el('rect', { class: 'bg', width: w, height: 34, rx: 6 }, g);
+      el('text', { x: 8, y: 16 }, g, name + (counts[f.o[d].c[0]] >= 2 ? ' ＝' : ''));
+      el('text', { x: w - 8, y: 16, 'text-anchor': 'end' }, g, Math.round(pr * 100) + '%');
+      el('rect', { class: 'cfbg', x: 8, y: 25, width: w - 16, height: 3, rx: 1.5 }, g); el('rect', { class: 'cf', x: 8, y: 25, width: (w - 16) * pr, height: 3, rx: 1.5 }, g);
+    });
+    drawPic(f.i, seq);
+    var v = $('verdict');
+    if (final) { v.className = r.ok ? 'ok' : 'bad'; v.textContent = (r.ok ? '✓ ' : '✗ ') + P.classes[r.pred] + (r.ok ? '' : '　应为 ' + P.classes[f.y]); }
+    else { v.className = ''; v.textContent = P.classes[f.y] + ' ？'; }
+  }
+
+  // ---------- charts ----------
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var hover = { cAcc: null, cCost: null };
+  function chart(id, series, ymin, ymax, fmt) {
+    var cv = $(id), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = +cv.getAttribute('height');
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; }
+    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var L = 34, R = 86, T = 8, Bm = 18, n = S.t, span = Math.max(600, Math.min(n, 3000)), x0 = Math.max(0, n - span);
+    function X(i) { return L + (W - L - R) * (i - x0) / span; } function Y(v) { return T + (H - T - Bm) * (1 - (v - ymin) / (ymax - ymin)); }
+    g.font = '11px system-ui'; g.fillStyle = css('--muted'); g.strokeStyle = css('--line'); g.lineWidth = 1;
+    for (var k = 0; k <= 4; k++) { var v = ymin + (ymax - ymin) * k / 4; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.textAlign = 'right'; g.fillText(fmt(v), L - 5, Y(v) + 4); }
+    g.textAlign = 'center'; g.fillText(String(x0), L, H - 4); g.fillText(String(x0 + span), W - R, H - 4);
+    S.log.marks.forEach(function (m) { if (m >= x0) { g.strokeStyle = css('--muted'); g.setLineDash([2, 3]); g.beginPath(); g.moveTo(X(m), T); g.lineTo(X(m), H - Bm); g.stroke(); g.setLineDash([]); } });
+    var ends = [];
+    series.forEach(function (s) {
+      if (!s.data.length) return;
+      g.strokeStyle = css(s.color); g.lineWidth = s.w || 2; g.setLineDash(s.dash || []); g.beginPath();
+      var i0 = Math.max(0, x0), stride = Math.max(1, Math.floor((s.data.length - i0) / (2 * (W - L - R))));
+      for (var i = i0; i < s.data.length; i += stride) { var yv = Math.max(ymin, Math.min(ymax, s.data[i])); if (i === i0) g.moveTo(X(i), Y(yv)); else g.lineTo(X(i), Y(yv)); }
+      g.stroke(); g.setLineDash([]); ends.push({ y: Y(Math.max(ymin, Math.min(ymax, s.data[s.data.length - 1]))), s: s });
+    });
+    ends.sort(function (a, b) { return a.y - b.y; }); for (var e = 1; e < ends.length; e++) if (ends[e].y - ends[e - 1].y < 13) ends[e].y = ends[e - 1].y + 13;
+    g.textAlign = 'left'; ends.forEach(function (e) { g.fillStyle = css('--ink'); g.fillText(e.s.name + ' ' + fmt(e.s.data[e.s.data.length - 1]), W - R + 6, e.y + 4); });
+    cv._geom = { X: X, x0: x0, span: span, L: L, R: R, W: W, series: series, fmt: fmt };
+    if (hover[id] != null) { var hx = hover[id]; g.strokeStyle = css('--muted'); g.beginPath(); g.moveTo(hx, T); g.lineTo(hx, H - Bm); g.stroke(); }
+  }
+  function attachHover(id) {
+    var cv = $(id), tip = $('tip');
+    cv.addEventListener('mousemove', function (ev) {
+      var gm = cv._geom; if (!gm) return; var r = cv.getBoundingClientRect(), x = ev.clientX - r.left;
+      if (x < gm.L || x > gm.W - gm.R) { hover[id] = null; tip.style.display = 'none'; return; }
+      var i = Math.round(gm.x0 + gm.span * (x - gm.L) / (gm.W - gm.L - gm.R)); hover[id] = x;
+      var lines = ['第 ' + i + ' 张']; gm.series.forEach(function (s) { if (i >= 0 && i < s.data.length) lines.push(s.name + ' ' + gm.fmt(s.data[i])); });
+      tip.textContent = lines.join('\n'); tip.style.display = 'block'; tip.style.left = ev.clientX + 12 + 'px'; tip.style.top = ev.clientY + 12 + 'px'; if (cfg.speed === '0') paintCharts();
+    });
+    cv.addEventListener('mouseleave', function () { hover[id] = null; tip.style.display = 'none'; if (cfg.speed === '0') paintCharts(); });
+  }
+  attachHover('cAcc'); attachHover('cCost');
+  function pct(v) { return Math.round(v * 100) + '%'; }
+  function paintCharts() {
+    var a = S.log.win.cur, b = S.log.win.none, c = S.log.win.ora, k = S.log.win.cost;
+    chart('cAcc', [{ name: '知道谁坏', data: c, color: '--gray', dash: [2, 3] }, { name: '不用表', data: b, color: '--orange', dash: [7, 4] }, { name: '当前', data: a, color: '--blue', w: 2.5 }], 0, 1, pct);
+    chart('cCost', [{ name: '节点数', data: k, color: '--blue', w: 2 }], 1, 8, function (v) { return v.toFixed(1); });
+    function last(x) { return x.length ? x[x.length - 1] : null; }
+    $('tCur').textContent = last(a) == null ? '–' : (last(a) * 100).toFixed(1) + '%'; $('tNone').textContent = last(b) == null ? '–' : (last(b) * 100).toFixed(1) + '%';
+    $('tOra').textContent = last(c) == null ? '–' : (last(c) * 100).toFixed(1) + '%'; $('tCost').textContent = last(k) == null ? '–' : last(k).toFixed(2);
+  }
+  function paintRep() {
+    var box = $('rep'), centre = cfg.centre === '1', on = cfg.table !== '0'; box.textContent = '';
+    $('repCap').textContent = centre ? '信誉：中心对每个节点的记录' : '信誉：行 = 谁在看，列 = 被看的节点';
+    box.style.gridTemplateColumns = 'repeat(' + (D + 1) + ', minmax(0, 34px))';
+    function cell(v, cls, title) { var e = document.createElement('div'); if (cls) e.className = cls; if (v != null) { e.style.background = 'color-mix(in srgb, var(--cell1) ' + Math.round(v * 100) + '%, var(--cell0))'; e.style.color = v > 0.55 ? 'var(--bg)' : 'var(--ink)'; e.textContent = Math.round(v * 100); } if (title) e.title = title; box.appendChild(e); return e; }
+    var h = cell(null, 'h'); for (var j = 0; j < D; j++) { var e = cell(null, 'h'); e.textContent = (j + 1) + (bad[j] ? '坏' : ''); }
+    var rows = centre ? [S.cur.g] : S.cur.m;
+    rows.forEach(function (row, i) {
+      var e = cell(null, 'h'); e.textContent = centre ? '中心' : String(i + 1);
+      var vals = row.filter(function (_, j) { return centre || j !== i; }).slice().sort(function (a, b) { return a - b; });
+      var ref = cfg.table === 'best' ? vals[vals.length - 1] : vals[Math.floor((vals.length - 1) / 2)];
+      for (var j = 0; j < D; j++) { if (!centre && j === i) { cell(null, 'h'); continue; } cell(row[j], on && row[j] < THETA * ref ? 'low' : '', (centre ? '中心' : '节点 ' + (i + 1)) + ' 对 节点 ' + (j + 1) + '：' + row[j].toFixed(2)); }
+    });
+  }
+
+  // ---------- loop ----------
+  function mark() { if (S.t) S.log.marks.push(S.t); }
+  var frame = null, phase = 0, timer = 0;
+  function tick(now) {
+    var sp = +cfg.speed;
+    if (sp >= 60) { for (var b = 0; b < 40; b++) frame = advance(); showFrame(frame, 99, true); paintCharts(); paintRep(); }
+    else if (sp > 0 && now >= timer) stepOnce(sp);
+    setTimeout(function () { tick(performance.now()); }, 16);
+  }
+  function stepOnce(sp) {
+    if (!frame || phase > frame.r.steps.length) { frame = advance(); phase = 0; }
+    var fin = phase >= frame.r.steps.length;
+    showFrame(frame, phase, fin); if (fin) { paintCharts(); paintRep(); }
+    phase++; timer = performance.now() + (fin ? 900 : 420) / (sp || 1);
+  }
+  $('step').addEventListener('click', function () { set('speed', '0'); stepOnce(1); });
+  $('reset').addEventListener('click', function () { S.cur = newRep(); S.log = newLog(); S.t = 0; frame = null; phase = 0; paintCharts(); paintRep(); });
+  function set(k, v) { cfg[k] = v; document.querySelectorAll('.seg[data-k="' + k + '"] button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
+  document.querySelectorAll('.seg[data-k]').forEach(function (seg) {
+    var k = seg.dataset.k; set(k, cfg[k]);
+    seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; set(k, b.dataset.v); if (k !== 'speed') { mark(); frame = null; phase = 0; } if (k === 'bank' || k === 'centre') { S.cur = newRep(); } sync(); paintRep(); });
+  });
+  function sync() {
+    $('tau').style.display = $('tauO').style.display = cfg.stop === 'conf' ? '' : 'none';
+    $('tauO').textContent = Math.round(cfg.tau * 100) + '%'; $('kkO').textContent = (cfg.stop === 'fixed' ? '问 ' : '最多 ') + cfg.kk + ' 个';
+    document.querySelector('.seg[data-k="nb"]').parentNode.style.display = cfg.centre === '1' ? 'none' : '';
+  }
+  $('tau').addEventListener('input', function (e) { cfg.tau = e.target.value / 100; mark(); sync(); });
+  $('kk').addEventListener('input', function (e) { cfg.kk = +e.target.value; mark(); sync(); });
+  sync(); paintStatic(); paintRep(); paintCharts();
+  window.addEventListener('resize', paintCharts);
+  tick(performance.now());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+
+# results: keep only the small JSON summaries (no checkpoints, logits or logs)
+results/*
+!results/*.json
+!results/*/
+results/*/*
+!results/*/config.json
+!results/*/metrics.json
+!results/*/eval.json
+!results/*/eval_tmlr.json
+!results/*/eval_tmlr_fine.json
+!results/*/locate_tmlr.json
+!results/*/sweeps_tmlr.json

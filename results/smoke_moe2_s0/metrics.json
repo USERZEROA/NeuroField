@@ -1,0 +1,17 @@
+{
+  "val": {
+    "all8_mean": 0.0448,
+    "single_mean": 0.0263,
+    "top1": 0.037,
+    "topk": 0.0394
+  },
+  "test": {
+    "all8_mean": 0.0479,
+    "single_mean": 0.0276,
+    "top1": 0.0394,
+    "topk": 0.0422
+  },
+  "seconds_total": 11.4,
+  "seconds_per_epoch": 0.2,
+  "peak_memory_mib": 1745
+}

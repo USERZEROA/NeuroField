@@ -1,0 +1,20 @@
+{
+  "val": {
+    "acc_per_direction": [
+      0.459,
+      0.4932,
+      0.4658,
+      0.5256,
+      0.5222,
+      0.4712,
+      0.4808,
+      0.4658
+    ],
+    "acc_single_mean": 0.4854,
+    "acc_all8_mean_prob": 0.6456,
+    "mean_max_prob": 0.436
+  },
+  "seconds_total": 589.3,
+  "seconds_per_epoch": 2.9,
+  "peak_memory_mib": 1752
+}

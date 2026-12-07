@@ -1,0 +1,20 @@
+{
+  "val": {
+    "acc_per_member": [
+      0.7474,
+      0.7464,
+      0.7478,
+      0.7516,
+      0.75,
+      0.747,
+      0.75,
+      0.7468
+    ],
+    "acc_single_mean": 0.7484,
+    "acc_all8_mean_prob": 0.7838,
+    "mean_max_prob": 0.7962
+  },
+  "seconds_total": 2889.1,
+  "seconds_per_epoch": 28.51,
+  "peak_memory_mib": 6539
+}

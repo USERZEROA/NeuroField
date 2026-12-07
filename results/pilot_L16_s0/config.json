@@ -1,0 +1,30 @@
+{
+  "layout": 16,
+  "seed": 0,
+  "epochs": 200,
+  "batch": 256,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "subset": 0,
+  "eval_every": 10,
+  "tag": "pilot",
+  "train_size": 45000,
+  "val_size": 5000,
+  "params_per_direction": 458148,
+  "macs_per_direction": 42922496,
+  "git_commit": "none",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15",
+  "directions": [
+    "左上",
+    "上",
+    "右上",
+    "左",
+    "右",
+    "左下",
+    "下",
+    "右下"
+  ]
+}

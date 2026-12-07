@@ -1,0 +1,24 @@
+{
+  "variant": "tree_noctx",
+  "adaptive_acc": 0.5357,
+  "adaptive_avg_nodes": 4.8527,
+  "depth1_acc": 0.5827,
+  "throughput": {
+    "256": {
+      "mono32": 165273.4,
+      "mono16": 212965.2,
+      "tree_full_21": 59313.0,
+      "tree_depth1_5": 81740.5,
+      "tree_adaptive": 22759.1,
+      "tree_root_only": 118977.2
+    },
+    "1": {
+      "mono32": 1062.2,
+      "mono16": 1180.0,
+      "tree_full_21": 247.7,
+      "tree_depth1_5": 255.3,
+      "tree_adaptive": 209.5,
+      "tree_root_only": 756.7
+    }
+  }
+}

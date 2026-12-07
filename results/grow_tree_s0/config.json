@@ -1,0 +1,19 @@
+{
+  "variant": "tree",
+  "seed": 0,
+  "epochs": 200,
+  "batch": 256,
+  "lr": 0.1,
+  "wd": 0.0005,
+  "subset": 0,
+  "eval_every": 20,
+  "trees_per_image": 4,
+  "tag": "grow",
+  "train_size": 45000,
+  "params": 608804,
+  "macs_full": 225544704,
+  "node_macs": 10740224,
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "python": "3.13.15"
+}

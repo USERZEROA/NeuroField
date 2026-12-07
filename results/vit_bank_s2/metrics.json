@@ -1,0 +1,13 @@
+{
+  "val": {
+    "acc_single": 0.4411,
+    "acc_all_members": 0.4818
+  },
+  "test": {
+    "acc_single": 0.4574,
+    "acc_all_members": 0.4964
+  },
+  "seconds_total": 125.6,
+  "seconds_per_epoch": 3.1,
+  "peak_memory_mib": 1203
+}

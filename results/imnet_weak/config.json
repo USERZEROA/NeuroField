@@ -1,0 +1,254 @@
+{
+  "bank": "weak",
+  "dataset": "ImageNetV2 matched-frequency",
+  "source": "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/main/imagenetv2-matched-frequency.tar.gz",
+  "split": "inside each class, file names sorted as strings; first 2 = validation, other 8 = test",
+  "val_size": 2000,
+  "test_size": 8000,
+  "num_classes": 1000,
+  "preprocess": "RGB; resize shorter side to 256 (bilinear, antialiased); centre crop 224; ImageNet mean/std; same for all models",
+  "inference": "float32, no autocast, eval mode",
+  "noise_seed": 1234,
+  "noise_seed_rule": "seed + (0 for val, 1 for test) + 1000 * member index",
+  "f4_seed": 1234,
+  "f4_sigma": 1.0,
+  "torch": "2.15.0+cu132",
+  "torchvision": "0.29.2+cu132",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "nonfinite_replaced": {
+    "val/clean": 0,
+    "val/f1_zero": 0,
+    "val/f2_noise": 0,
+    "val/f4_weight": 0,
+    "test/clean": 0,
+    "test/f1_zero": 0,
+    "test/f2_noise": 0,
+    "test/f4_weight": 0
+  },
+  "members": [
+    {
+      "name": "alexnet",
+      "weights": "AlexNet_Weights.IMAGENET1K_V1",
+      "num_params": 61100840,
+      "batch": 50,
+      "official_acc1_imagenet_val": 56.522,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 387,
+      "free_gpu_mib_at_start": 9352,
+      "seconds": 34.8,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.443,
+      "clean_acc_test": 0.4329,
+      "clean_mean_max_prob_val": 0.504
+    },
+    {
+      "name": "squeezenet1_1",
+      "weights": "SqueezeNet1_1_Weights.IMAGENET1K_V1",
+      "num_params": 1235496,
+      "batch": 50,
+      "official_acc1_imagenet_val": 58.178,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 295,
+      "free_gpu_mib_at_start": 7275,
+      "seconds": 37.0,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.466,
+      "clean_acc_test": 0.4485,
+      "clean_mean_max_prob_val": 0.5184
+    },
+    {
+      "name": "shufflenet_v2_x0_5",
+      "weights": "ShuffleNet_V2_X0_5_Weights.IMAGENET1K_V1",
+      "num_params": 1366792,
+      "batch": 50,
+      "official_acc1_imagenet_val": 60.552,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 150,
+      "free_gpu_mib_at_start": 14985,
+      "seconds": 4.3,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.487,
+      "clean_acc_test": 0.4706,
+      "clean_mean_max_prob_val": 0.5753
+    },
+    {
+      "name": "mnasnet0_5",
+      "weights": "MNASNet0_5_Weights.IMAGENET1K_V1",
+      "num_params": 2218512,
+      "batch": 50,
+      "official_acc1_imagenet_val": 67.734,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 172,
+      "free_gpu_mib_at_start": 14861,
+      "seconds": 3.1,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.5505,
+      "clean_acc_test": 0.5421,
+      "clean_mean_max_prob_val": 0.5016
+    },
+    {
+      "name": "googlenet",
+      "weights": "GoogLeNet_Weights.IMAGENET1K_V1",
+      "num_params": 6624904,
+      "batch": 50,
+      "official_acc1_imagenet_val": 69.778,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 391,
+      "free_gpu_mib_at_start": 14861,
+      "seconds": 7.3,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.595,
+      "clean_acc_test": 0.5744,
+      "clean_mean_max_prob_val": 0.5616
+    },
+    {
+      "name": "resnet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "num_params": 11689512,
+      "batch": 50,
+      "official_acc1_imagenet_val": 69.758,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 381,
+      "free_gpu_mib_at_start": 14861,
+      "seconds": 5.1,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.586,
+      "clean_acc_test": 0.5695,
+      "clean_mean_max_prob_val": 0.6412
+    },
+    {
+      "name": "vgg11_bn",
+      "weights": "VGG11_BN_Weights.IMAGENET1K_V1",
+      "num_params": 132868840,
+      "batch": 16,
+      "official_acc1_imagenet_val": 70.37,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 908,
+      "free_gpu_mib_at_start": 14859,
+      "seconds": 21.0,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.5945,
+      "clean_acc_test": 0.5701,
+      "clean_mean_max_prob_val": 0.6404
+    },
+    {
+      "name": "mobilenet_v2",
+      "weights": "MobileNet_V2_Weights.IMAGENET1K_V1",
+      "num_params": 3504872,
+      "batch": 50,
+      "official_acc1_imagenet_val": 71.878,
+      "zero_input_rows_max_abs_diff": 0.0,
+      "peak_gpu_mib": 541,
+      "free_gpu_mib_at_start": 14859,
+      "seconds": 6.4,
+      "nonfinite": {
+        "val": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        },
+        "test": {
+          "clean": 0,
+          "f1_zero": 0,
+          "f2_noise": 0,
+          "f4_weight": 0
+        }
+      },
+      "clean_acc_val": 0.6,
+      "clean_acc_test": 0.5882,
+      "clean_mean_max_prob_val": 0.669
+    }
+  ]
+}

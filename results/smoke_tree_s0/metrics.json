@@ -1,0 +1,15 @@
+{
+  "val": {
+    "acc_depth0": 0.0578,
+    "acc_depth1": 0.0544,
+    "acc_depth2": 0.0536
+  },
+  "test": {
+    "acc_depth0": 0.0542,
+    "acc_depth1": 0.053,
+    "acc_depth2": 0.0527
+  },
+  "seconds_total": 3.3,
+  "seconds_per_epoch": 0.17,
+  "peak_memory_mib": 1988
+}
